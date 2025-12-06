@@ -1,0 +1,21 @@
+{
+  "llm_config": {
+    "backend_type": "local",
+    "model_name": "llama3:8b",
+    "use_ollama": true,
+    "ollama_url": "http://localhost:11434"
+  },
+  "memory_config": {
+    "memory_dir": "./memory/chroma",
+    "embedding_model": "all-MiniLM-L6-v2"
+  },
+  "paths": {
+    "history_path": "./data/history.json",
+    "lora_dataset_path": "./data/lora_data.jsonl",
+    "lora_output_dir": "./model/lora"
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 7860
+  }
+}

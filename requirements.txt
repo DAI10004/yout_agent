@@ -1,0 +1,28 @@
+# 核心依赖
+chromadb>=0.4.0
+requests>=2.31.0
+python-dotenv>=1.0.0
+
+# LLM相关依赖
+transformers>=4.38.0
+torch>=2.0.0
+accelerate>=0.28.0
+bitsandbytes>=0.43.0
+
+# 微调相关依赖
+peft>=0.9.0
+datasets>=2.18.0
+trl>=0.7.0
+pyyaml>=6.0
+
+# UI相关依赖
+streamlit>=1.32.0
+win10toast>=0.9.0  # Windows通知
+
+# 其他依赖
+argparse>=1.4.0
+ typing-extensions>=4.10.0
+
+# 可选依赖（用于特定功能）
+# huggingface-hub>=0.22.0  # 用于从HuggingFace下载模型
+# tensorflow>=2.15.0  # 用于某些embedding模型
