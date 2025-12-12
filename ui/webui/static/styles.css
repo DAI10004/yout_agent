@@ -1,0 +1,406 @@
+/* 设计系统变量 */
+:root {
+    /* 主色调 */
+    --color-primary: #8A9FD1;
+    --color-primary-dark: #6A7FC8;
+    --color-primary-light: #A8BFEB;
+    
+    /* 辅助色 */
+    --color-secondary: #FF7875;
+    --color-secondary-dark: #FF5252;
+    --color-secondary-light: #FF9E9D;
+    
+    /* 中性色 */
+    --color-background: #1E1E1E;
+    --color-background-light: #F5F7FA;
+    --color-background-dark: #121212;
+    
+    --color-surface: #2D2D2D;
+    --color-surface-light: #FFFFFF;
+    --color-surface-dark: #2A3743;
+    
+    --color-text: #F5F5F5;
+    --color-text-light: #333333;
+    --color-text-dark: #A9B8D4;
+    
+    --color-border: #3D3D3D;
+    --color-border-light: #E0E6F0;
+    --color-border-dark: #3A4750;
+    
+    /* 功能色 */
+    --color-success: #4CAF50;
+    --color-warning: #FFC107;
+    --color-error: #FF5252;
+    --color-info: #2196F3;
+    
+    /* 字体 */
+    --font-primary: 'Microsoft YaHei, sans-serif';
+    --font-monospace: 'Consolas, Monaco, monospace';
+    
+    /* 间距 */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    
+    /* 圆角 */
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --border-radius-xl: 18px;
+    --border-radius-full: 9999px;
+    
+    /* 阴影 */
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.15);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* 基础样式 */
+body {
+    font-family: var(--font-primary);
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+.brand-container {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-md);
+}
+
+.brand-icon {
+    font-size: 40px;
+    margin: 0 auto var(--spacing-sm);
+    display: block;
+}
+
+.brand-name {
+    font-size: 20px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.module-separator {
+    display: flex;
+    align-items: center;
+    margin: var(--spacing-lg) 0;
+    gap: var(--spacing-sm);
+}
+
+.module-separator::before,
+.module-separator::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, var(--color-primary) 50%, transparent 100%);
+}
+
+/* 按钮样式 */
+.stButton > button {
+    border-radius: var(--border-radius-md);
+    font-weight: 600;
+    background-color: var(--color-primary);
+    color: white;
+}
+
+/* 聊天样式 */
+.message-bubble {
+    margin: var(--spacing-sm) 0;
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    max-width: 70%;
+}
+
+.user-bubble {
+    background-color: #343541;
+    margin-left: auto;
+    border-bottom-right-radius: var(--border-radius-sm);
+    text-align: left;
+    color: var(--color-text);
+}
+
+.assistant-bubble {
+    background-color: #444654;
+    margin-right: auto;
+    border-bottom-left-radius: var(--border-radius-sm);
+    text-align: left;
+    color: var(--color-text);
+}
+
+.message-content {
+    display: flex;
+    flex-direction: column;
+}
+
+/* 输入框样式 */
+.stTextInput > div > div > input {
+    border-radius: var(--border-radius-xl);
+    border: 1px solid var(--color-border);
+    padding: 14px 20px;
+    font-size: 15px;
+    background-color: #343541;
+    color: var(--color-text);
+}
+
+/* 统计卡片样式 */
+.stats-card {
+    background-color: var(--color-surface);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-md);
+    margin: var(--spacing-sm) 0;
+    border: 1px solid var(--color-border);
+}
+
+.stats-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin: var(--spacing-sm) 0;
+}
+
+.stats-value {
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-left: auto;
+}
+
+/* 空状态样式 */
+.empty-state {
+    text-align: center;
+    padding: 60px var(--spacing-md);
+    color: var(--color-text-dark);
+}
+
+.empty-state-icon {
+    font-size: 60px;
+    margin-bottom: var(--spacing-md);
+}
+
+/* 加载状态样式 */
+.loading-state {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    /* 小屏幕设备样式 */
+    .message-bubble {
+        max-width: 90%;
+    }
+    
+    .brand-icon {
+        font-size: 30px;
+    }
+    
+    .brand-name {
+        font-size: 16px;
+    }
+    
+    .module-separator {
+        margin: var(--spacing-md) 0;
+    }
+    
+    /* 调整卡片大小 */
+    .stats-card {
+        padding: var(--spacing-sm);
+    }
+    
+    /* 调整输入框大小 */
+    .stTextInput > div > div > input {
+        padding: 12px 16px;
+        font-size: 14px;
+    }
+    
+    /* 调整按钮大小 */
+    .stButton > button {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+    
+    /* 调整侧边栏样式 */
+    [data-testid="stSidebar"] {
+        width: 250px !important;
+    }
+    
+    /* 调整主内容区 */
+    [data-testid="stMainBlockContainer"] {
+        padding: 10px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    /* 超小屏幕设备样式 */
+    body {
+        padding: 0 var(--spacing-sm);
+    }
+    
+    .message-bubble {
+        max-width: 95%;
+        padding: var(--spacing-sm);
+    }
+    
+    .brand-container {
+        padding: var(--spacing-sm);
+    }
+    
+    /* 调整统计卡片布局 */
+    .stColumns {
+        flex-direction: column;
+    }
+    
+    /* 调整侧边栏样式 */
+    [data-testid="stSidebar"] {
+        width: 200px !important;
+    }
+    
+    /* 调整输入框宽度 */
+    .stTextInput > div > div > input {
+        width: 100% !important;
+    }
+}
+
+/* 任务确认样式 */
+.task-confirmation {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px 0;
+    animation: slideInLeft 0.3s ease-out;
+}
+
+/* 增强动画效果 */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* 应用动画到元素 */
+.brand-icon {
+    animation: breathe 3s ease-in-out infinite;
+}
+
+.message-bubble.user-bubble {
+    animation: slideInRight 0.3s ease-out;
+}
+
+.message-bubble.assistant-bubble {
+    animation: slideInLeft 0.3s ease-out;
+}
+
+.stats-card {
+    transition: all 0.3s ease;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(138, 159, 209, 0.3);
+}
+
+.stButton > button {
+    transition: all 0.2s ease;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(138, 159, 209, 0.4);
+}
+
+.stButton > button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(138, 159, 209, 0.3);
+}
+
+/* 加载动画增强 */
+.loading-spinner {
+    animation: spin 1s linear infinite;
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(138, 159, 209, 0.3);
+    border-radius: 50%;
+    border-top-color: #8A9FD1;
+    margin-right: 10px;
+}
+
+/* 输入框聚焦动画 */
+.stTextInput > div > div > input:focus {
+    border-color: #8A9FD1;
+    box-shadow: 0 0 0 2px rgba(138, 159, 209, 0.2);
+    transition: all 0.2s ease;
+}
+
+/* 卡片悬停效果 */
+.module-separator {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* 主题切换动画 */
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 增强的空状态样式 */
+.empty-state {
+    text-align: center;
+    padding: 60px var(--spacing-md);
+    color: var(--color-text-dark);
+    animation: fadeIn 0.5s ease-out;
+}
+
+.empty-state-icon {
+    font-size: 60px;
+    margin-bottom: var(--spacing-md);
+    animation: bounce 2s ease-in-out infinite;
+}

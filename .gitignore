@@ -1,0 +1,16 @@
+__pycache__/
+.env
+model/
+memory/
+*.pyc
+.vscode/
+*.log
+.DS_Store
+rustup-init.exe
+.data/
+*.swp
+*.swo
+*~
+.ipynb_checkpoints/
+.idea/
+.vscode/

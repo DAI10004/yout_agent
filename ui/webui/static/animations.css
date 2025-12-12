@@ -1,0 +1,95 @@
+/* 呼吸动画 */
+@keyframes breathe {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+/* 滑动动画 */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 弹跳动画 */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+
+/* 旋转加载动画 */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 淡入动画 */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* 淡入淡出动画 */
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+
+/* 应用动画到元素 */
+.brand-icon {
+    animation: breathe 3s ease-in-out infinite;
+}
+
+.message-bubble {
+    animation: slideIn 0.3s ease-out;
+}
+
+.empty-state-icon {
+    animation: bounce 2s ease-in-out infinite;
+}
+
+/* 加载指示器动画 */
+.loading-spinner {
+    animation: spin 1s linear infinite;
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(138, 159, 209, 0.3);
+    border-radius: 50%;
+    border-top-color: #8A9FD1;
+}
+
+/* 按钮悬停动画 */
+.stButton > button {
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(138, 159, 209, 0.3);
+}
+
+.stButton > button:active {
+    transform: translateY(0);
+}
+
+/* 卡片悬停动画 */
+.stats-card {
+    transition: all 0.2s ease;
+}
+
+.stats-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* 平滑滚动效果 */
+html {
+    scroll-behavior: smooth;
+}
