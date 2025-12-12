@@ -1,4 +1,4 @@
-# Your Agent — 个人化智能体（最小可运行）
+# Your Agent — 个性化智能体对话系统
 
 ## 🌟 项目标语
 "你的智能体，终于懂你了。"
@@ -183,12 +183,7 @@
 
 #### 启动 Web UI
 ```bash
-cd your_agent && python -m streamlit run ui/webui/app.py
-```
-
-#### 启动桌面 GUI（开发中）
-```bash
-cd your_agent && python ui/desktop_gui/main.py
+python -m streamlit run ui/webui/app.py
 ```
 
 ### 3. 人格定制操作步骤
@@ -228,7 +223,7 @@ Your Agent 已进化为一个真正“懂你”的智能体：
     "max_tokens": 256                 // 最大生成 tokens 数
   },
   "memory_config": {
-    "memory_dir": "./data/memories", // 记忆存储目录
+    "memory_dir": "./memory/chroma", // 记忆存储目录
     "embedding_model": "all-MiniLM-L6-v2", // 嵌入模型
     "max_memories": 1000,             // 最大记忆数量
     "min_weight": 0.1,                // 记忆清理权重阈值
@@ -268,13 +263,21 @@ your_agent/
 ├── agent_core/          # 核心模块
 │   ├── action_engine.py  # 动作引擎
 │   ├── dialog_manager.py # 对话管理
+│   ├── emotion_engine.py # 情感引擎
+│   ├── learning_strategy.py # 学习策略
 │   ├── llm_backend.py    # LLM 后端
 │   ├── memory.py         # 记忆模块
-│   └── personality.py    # 人格模块
+│   ├── multimodal_engine.py # 多模态引擎
+│   ├── personality.py    # 人格模块
+│   └── task_planner.py   # 任务规划
 ├── data/                # 数据目录
 │   ├── persona_seed/     # 人格种子数据
 │   ├── history.json      # 对话历史
 │   └── lora_data.jsonl   # LoRA 微调数据
+├── finetune/            # 微调相关
+│   ├── prepare_dataset.py # 数据集准备
+│   ├── qlora_config.yaml # QLoRA配置
+│   └── train.py          # 训练脚本
 ├── logs/                # 日志目录
 ├── logging_config.py     # 日志配置
 ├── memory/              # 记忆存储
@@ -282,22 +285,25 @@ your_agent/
 ├── model/               # 模型目录
 │   └── lora/             # LoRA 权重
 ├── ui/                  # UI 相关
-├── app.py               # 主应用入口
+│   ├── design_system.py  # 设计系统
+│   └── webui/            # Web UI
+│       ├── app.py        # 主应用
+│       ├── components/   # UI组件
+│       └── static/       # 静态资源
 ├── config.json          # 配置文件
 ├── LICENSE              # 许可证
 ├── LOGGING_GUIDE.md     # 日志查看指南
 ├── README.md            # 项目文档
-├── requirements.txt     # 依赖列表
-└── train_lora.py        # LoRA 微调脚本
+└── requirements.txt     # 依赖列表
 ```
 
 ## 后续扩展
 - 桌面 GUI（PyQt / Electron）
 - API（FastAPI）
 - Docker 化部署
-- 多模态支持
-- 情绪识别
-- 任务规划能力
+- 多模态支持增强
+- 情绪识别优化
+- 任务规划能力提升
 
 ## 最佳实践
 - 定期备份 `memory/chroma` 目录以保存记忆
@@ -308,74 +314,6 @@ your_agent/
 - 定期查看日志文件，及时发现潜在问题
 
 ## 日志查看
-
-### 日志位置
-
-应用生成两种类型的日志：
-
-1. **控制台日志**：直接输出到运行应用的终端窗口
-2. **文件日志**：存储在 `logs/` 目录下的日志文件中
-
-### 日志文件
-
-- **日志目录**：`logs/`
-- **默认日志文件**：`logs/app.log`
-- **日志轮转**：单个日志文件最大10MB，保留最近5个日志文件
-
-### 查看日志
-
-#### Windows
-
-```bash
-# 使用记事本查看
-notepad logs/app.log
-
-# 使用命令行查看
-type logs/app.log
-
-# 实时查看日志（使用PowerShell）
-get-content -wait logs/app.log
-```
-
-#### Linux/macOS
-
-```bash
-# 查看日志文件
-cat logs/app.log
-
-# 实时查看日志
-tail -f logs/app.log
-
-# 搜索关键字
-grep "Ollama" logs/app.log
-```
-
-### 日志级别
-
-日志分为以下级别（从低到高）：
-
-- **DEBUG**：详细的调试信息
-- **INFO**：一般信息，记录正常运行状态
-- **WARNING**：警告信息
-- **ERROR**：错误信息
-- **CRITICAL**：严重错误信息
-
-### 日志配置
-
-你可以通过修改 `logging_config.py` 文件来调整日志配置：
-
-- 日志级别
-- 日志格式
-- 日志文件大小和保留数量
-
-### 日志分析
-
-当遇到问题时，查看日志可以帮助你定位问题：
-
-- **Ollama连接问题**：搜索日志中的 "Ollama" 关键字
-- **模型加载问题**：搜索日志中的 "模型" 或 "加载" 关键字
-- **记忆系统问题**：搜索日志中的 "memory" 或 "chroma" 关键字
-- **性能问题**：查看日志中的响应时间和资源使用情况
 
 详细的日志查看指南，请参考 [LOGGING_GUIDE.md](LOGGING_GUIDE.md) 文件。
 
